@@ -52,7 +52,7 @@ h2{font-size:1.5rem;margin-bottom:14px;letter-spacing:-.01em}
 .price{color:var(--muted);font-size:0.9rem}
 .price b{color:var(--ink);font-size:1.05rem}
 
-/* Nowy, elegancki wybierak odmian w formie pastylek */
+/* Wybierak odmian w formie pastylek */
 .variants-container {
   display: flex;
   flex-wrap: wrap;
@@ -197,7 +197,7 @@ footer{margin-top:30px;padding:20px 0;color:var(--muted);font-size:0.85rem;text-
 
 <script>
 const CONFIG = {
-  telegramToken: "9286817534:AAEbJg4L5DGCDiXHQT9Ith-7I5S40CD1LYw", 
+  telegramToken: "9005338837:AAEXzRCr94la47hJgnvsB-z2CT5Je1cMppo", 
   telegramChatId: "7313323652", 
   shopAddress: "Wróblewskiego 21F, Łódź",
   shopCoords: { lat: 51.7485, lng: 19.4502 },
@@ -205,28 +205,59 @@ const CONFIG = {
   freeRadiusKm: 0.1,                
   freeDeliveryThreshold: 70.00,     
   ratePerKm: 2.00,                  
-  roundTrip: true                   
+  roundTrip: false                  
 };
 
 const CATEGORIES = [
   { title: "Na sztuki i pęczki", items: [
-    { id:"salata",     name:"Sałata",          price:4.50, unit:"szt",    emoji:"🥬", bg:"#d9efb0" },
-    { id:"rzodkiewka", name:"Rzodkiewka",      price:3.50, unit:"pęczek", emoji:"🌱", bg:"#fbd9e0" },
-    { id:"koperek",    name:"Koperek",         price:3.50, unit:"pęczek", emoji:"🌿", bg:"#dcefc8" },
-    { id:"natka",      name:"Natka pietruszki",price:3.50, unit:"pęczek", emoji:"🌿", bg:"#d3ecc0" },
-    { id:"szczypiorek",name:"Szczypiorek",     price:3.00, unit:"pęczek", emoji:"🌱", bg:"#e2f1c4" },
-    { id:"kapusta",    name:"Kapusta",         price:6.00, unit:"szt",    emoji:"🥬", bg:"#e4f0cf" },
-    { id:"kalafior",   name:"Kalafior",        price:8.00, unit:"szt",    emoji:"🥦", bg:"#f3f0e2" },
-    { id:"brokol",     name:"Brokuł",          price:7.00, unit:"szt",    emoji:"🥦", bg:"#cfe8c0" },
-    { id:"ananas",     name:"Ananas",          price:5.00, unit:"szt",    emoji:"🍍", bg:"#fbf0b8" },
-    { id:"granat",     name:"Granat",          price:2.50, unit:"szt",    emoji:"🍎", bg:"#f6d0d6" },
-    { id:"awokado",    name:"Awokado",         price:4.50, unit:"szt",    emoji:"🥑", bg:"#dfeab8" },
-    { id:"czosnek",    name:"Czosnek",         price:3.00, unit:"szt",    emoji:"🧄", bg:"#f3ecdc" }
+    {
+      id: "salaty-grupa",
+      name: "Sałaty",
+      price: 4.50,
+      unit: "szt",
+      emoji: "🥬",
+      bg: "#d9efb0",
+      img: "images/salata.png",
+      isGroup: true,
+      variants: [
+        { id: "salata",         name: "Zwykła",  price: 4.50, unit: "szt", img: "images/salata.png" },
+        { id: "salata-lodowa",  name: "Lodowa",  price: 5.00, unit: "szt", img: "images/salata-lodowa.png" },
+        { id: "salata-maslowa", name: "Masłowa", price: 5.00, unit: "szt", img: "images/salata-maslowa.jpg" }
+      ]
+    },
+    { id:"rzodkiewka",      name:"Rzodkiewka",       price:3.50, unit:"pęczek", emoji:"🌱", bg:"#fbd9e0", img:"images/rzodkiewka.png" },
+    { id:"koperek",         name:"Koperek",          price:3.50, unit:"pęczek", emoji:"🌿", bg:"#dcefc8", img:"images/koperek.png" },
+    { id:"natka",           name:"Natka pietruszki", price:3.50, unit:"pęczek", emoji:"🌿", bg:"#d3ecc0", img:"images/natka.png" },
+    { id:"szczypiorek",     name:"Szczypiorek",      price:3.00, unit:"pęczek", emoji:"🌱", bg:"#e2f1c4", img:"images/szczypiorek.png" },
+    { id:"por",             name:"Por",              price:4.00, unit:"szt",    emoji:"🧅", bg:"#dff0c5", img:"images/por.png" },
+    { id:"seler",           name:"Seler",            price:3.00, unit:"szt",    emoji:"🥬", bg:"#e8f1d4", img:"images/seler.png" },
+    { id:"jajka",           name:"Jajka",            price:1.50, unit:"szt",    emoji:"🥚", bg:"#fbf2d5", img:"images/jajka.jpg" },
+    { id:"kapusta",         name:"Kapusta",          price:6.00, unit:"szt",    emoji:"🥬", bg:"#e4f0cf", img:"images/kapusta.png" },
+    { id:"kalafior",        name:"Kalafior",         price:8.00, unit:"szt",    emoji:"🥦", bg:"#f3f0e2", img:"images/kalafior.png" },
+    { id:"brokol",          name:"Brokuł",           price:7.00, unit:"szt",    emoji:"🥦", bg:"#cfe8c0", img:"images/brokol.png" },
+    { id:"ananas",          name:"Ananas",           price:5.00, unit:"szt",    emoji:"🍍", bg:"#fbf0b8", img:"images/ananas.png" },
+    { id:"mango",           name:"Mango",            price:5.00, unit:"szt",    emoji:"🥭", bg:"#ffe2a8", img:"images/mango.png" },
+    { id:"granat",          name:"Granat",           price:2.50, unit:"szt",    emoji:"🍎", bg:"#f6d0d6", img:"images/granat.png" },
+    { id:"awokado",         name:"Awokado",          price:4.50, unit:"szt",    emoji:"🥑", bg:"#dfeab8", img:"images/awokado.png" },
+    { id:"czosnek",         name:"Czosnek",          price:3.00, unit:"szt",    emoji:"🧄", bg:"#f3ecdc", img:"images/czosnek.png" }
   ]},
   { title: "Ważone (cena za 1 kg)", items: [
-    { id:"buraki",         name:"Buraki",          price:4.00,  unit:"kg", emoji:"🫜", bg:"#ecd3e4" },
-    
-    // ZBIORCZE JABŁKO Z ELEGANCKimi PRZYCISKAMI ODMIAN
+    {
+      id: "buraki-grupa",
+      name: "Buraki",
+      price: 3.00,
+      unit: "kg",
+      emoji: "🫜",
+      bg: "#ecd3e4",
+      img: "images/buraki.png",
+      isGroup: true,
+      variants: [
+        { id: "buraki",       name: "Całe",  price: 3.00, unit: "kg", img: "images/buraki.png" },
+        { id: "buraki-tarte", name: "Tarte", price: 5.00, unit: "kg", img: "images/buraki-tarte.png" }
+      ]
+    },
+    { id:"pietruszka",      name:"Pietruszka",       price:4.00,  unit:"kg", emoji:"🥕", bg:"#f3ead2", img:"images/pietruszka.png" },
+
     { 
       id:"jablko", 
       name:"Jabłko", 
@@ -234,35 +265,48 @@ const CATEGORIES = [
       unit:"kg", 
       emoji:"🍎", 
       bg:"#f9d6d6",
+      img:"images/jablko.png",
       isGroup: true,
       variants: [
-        { id:"jablko-lobo", name:"Lobo" },
-        { id:"jablko-ligol", name:"Ligol" },
-        { id:"jablko-prince", name:"Prince" },
-        { id:"jablko-szkolne", name:"Szkolne" },
-        { id:"jablko-golden", name:"Golden" },
-        { id:"jablko-mutsu", name:"Mutsu" },
-        { id:"jablko-renata", name:"Szara Reneta" },
+        { id:"jablko-lobo",     name:"Lobo" },
+        { id:"jablko-ligol",    name:"Ligol" },
+        { id:"jablko-prince",   name:"Prince" },
+        { id:"jablko-szkolne",  name:"Szkolne" },
+        { id:"jablko-golden",   name:"Golden" },
+        { id:"jablko-mutsu",    name:"Mutsu" },
+        { id:"jablko-renata",   name:"Szara Reneta" },
         { id:"jablko-champion", name:"Szampion" }
       ]
     },
 
-    { id:"ogorek",         name:"Ogórek",          price:12.00, unit:"kg", emoji:"🥒", bg:"#dcefc8" },
-    { id:"papryka",        name:"Papryka",         price:10.00, unit:"kg", emoji:"🫑", bg:"#fde0c2" },
-    { id:"cukinia",        name:"Cukinia",         price:7.00,  unit:"kg", emoji:"🥒", bg:"#dfeab8" },
-    { id:"cebula",         name:"Cebula",          price:2.50,  unit:"kg", emoji:"🧅", bg:"#f0e2cf" },
-    { id:"ziemniak",       name:"Ziemniaki",       price:2.50,  unit:"kg", emoji:"🥔", bg:"#f1e4c8" },
-    { id:"kiwi",           name:"Kiwi",            price:18.00, unit:"kg", emoji:"🥝", bg:"#dcebb4" },
-    { id:"mandarynki",     name:"Mandarynki",      price:5.00,  unit:"kg", emoji:"🍊", bg:"#fdd9b0" },
-    { id:"pomarancza",     name:"Pomarańcze",      price:5.00,  unit:"kg", emoji:"🍊", bg:"#fde0b8" },
-    { id:"sliwka",         name:"Śliwka węgierki", price:8.50,  unit:"kg", emoji:"🍇", bg:"#e0d3ec" },
-    { id:"kwiat",          name:"Banany",          price:6.90,  unit:"kg", emoji:"🍌", bg:"#fbf0b8" },
-    { id:"cytryna",        name:"Cytryny",         price:10.00, unit:"kg", emoji:"🍋", bg:"#fbf3b0" },
-    { id:"winogrona",      name:"Winogrona",       price:10.00, unit:"kg", emoji:"🍇", bg:"#e6e0c0" }
+    {
+      id: "ogorki-grupa",
+      name: "Ogórki",
+      price: 12.00,
+      unit: "kg",
+      emoji: "🥒",
+      bg: "#dcefc8",
+      img: "images/ogorek.png",
+      isGroup: true,
+      variants: [
+        { id: "ogorek",         name: "Świeże",  price: 12.00, unit: "kg", img: "images/ogorek.png" },
+        { id: "ogorki-kiszone", name: "Kiszone", price: 14.00, unit: "kg", img: "images/ogorki-kiszone.png" }
+      ]
+    },
+    { id:"papryka",         name:"Papryka",          price:10.00, unit:"kg", emoji:"🫑", bg:"#fde0c2", img:"images/papryka.png" },
+    { id:"cukinia",         name:"Cukinia",          price:7.00,  unit:"kg", emoji:"🥒", bg:"#dfeab8", img:"images/cukinia.png" },
+    { id:"cebula",          name:"Cebula",           price:4.00,  unit:"kg", emoji:"🧅", bg:"#f0e2cf", img:"images/cebula.png" },
+    { id:"ziemniak",        name:"Ziemniaki",        price:2.50,  unit:"kg", emoji:"🥔", bg:"#f1e4c8", img:"images/ziemniak.png" },
+    { id:"kiwi",            name:"Kiwi",             price:18.00, unit:"kg", emoji:"🥝", bg:"#dcebb4", img:"images/kiwi.png" },
+    { id:"mandarynki",      name:"Mandarynki",       price:5.00,  unit:"kg", emoji:"🍊", bg:"#fdd9b0", img:"images/mandarynki.png" },
+    { id:"pomarancza",      name:"Pomarańcze",       price:5.00,  unit:"kg", emoji:"🍊", bg:"#fde0b8", img:"images/pomarancza.png" },
+    { id:"sliwka",          name:"Śliwka węgierki",  price:8.50,  unit:"kg", emoji:"🍇", bg:"#e0d3ec", img:"images/sliwka.png" },
+    { id:"kwiat",           name:"Banany",           price:7.00,  unit:"kg", emoji:"🍌", bg:"#fbf0b8", img:"images/kwiat.png" },
+    { id:"cytryna",         name:"Cytryny",          price:10.00, unit:"kg", emoji:"🍋", bg:"#fbf3b0", img:"images/cytryna.png" },
+    { id:"winogrona",       name:"Winogrona",        price:10.00, unit:"kg", emoji:"🍇", bg:"#e6e0c0", img:"images/winogrona.png" }
   ]}
 ];
 
-// Płaska lista wszystkich produktów do obsługi koszyka
 const PRODUCTS = [];
 CATEGORIES.forEach(c => {
   c.items.forEach(p => {
@@ -270,11 +314,12 @@ CATEGORIES.forEach(c => {
       p.variants.forEach(v => {
         PRODUCTS.push({
           id: v.id,
-          name: "Jabłko " + v.name,
-          price: p.price,
-          unit: p.unit,
-          bg: p.bg,
-          emoji: p.emoji
+          name: p.id === "jablko" ? "Jabłko " + v.name : p.name + " (" + v.name + ")",
+          price: v.price ?? p.price,
+          unit: v.unit ?? p.unit,
+          bg: v.bg ?? p.bg,
+          emoji: v.emoji ?? p.emoji,
+          img: v.img ?? p.img
         });
       });
     } else {
@@ -283,7 +328,6 @@ CATEGORIES.forEach(c => {
   });
 });
 
-// Przechowywanie aktualnie wybranej odmiany dla każdej grupy (domyślnie pierwsza)
 const activeVariants = {};
 CATEGORIES.forEach(c => {
   c.items.forEach(p => {
@@ -311,32 +355,42 @@ function qtyLabel(p, q) {
 }
 const lineTotal = (p, q) => Math.round(p.price * q * 100) / 100;
 
+function imgSrc(p) {
+  return p.img || `images/${p.id}.png`;
+}
+
 function tile(p) {
+  const src = imgSrc(p);
   if (p.isGroup) {
-    const currentActive = activeVariants[p.id];
+    const currentActiveId = activeVariants[p.id];
+    const activeVarObj = p.variants.find(v => v.id === currentActiveId) || p.variants[0];
+    const currentPrice = activeVarObj.price ?? p.price;
+    const currentUnit = activeVarObj.unit ?? p.unit;
+    const currentImg = activeVarObj.img ?? src;
+
     let totalGroupQ = 0;
     p.variants.forEach(v => {
       totalGroupQ += (cart[v.id] || 0);
     });
-    
+
     return `
       <article class="tile">
         <div class="ph" style="background:${p.bg}">
-          <img src="images/${p.id}.png" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+          <img src="${currentImg}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
           <span style="display:none">${p.emoji}</span>
         </div>
         <div class="body">
           <h3>${p.name}</h3>
           <div class="variants-container">
             ${p.variants.map(v => `
-              <button type="button" class="variant-btn ${v.id === currentActive ? 'active' : ''}" 
+              <button type="button" class="variant-btn ${v.id === currentActiveId ? 'active' : ''}" 
                       data-group="${p.id}" data-variant="${v.id}">${v.name}</button>
             `).join('')}
           </div>
-          <div class="price"><b>${pln(p.price)}</b> / ${unitName(p)}</div>
+          <div class="price"><b>${pln(currentPrice)}</b> / ${unitName({ unit: currentUnit })}</div>
           <div class="qty">
             <button type="button" data-group-btn="${p.id}" data-d="-1" aria-label="Zmniejsz" ${totalGroupQ === 0 ? 'disabled' : ''}>−</button>
-            <span id="q-grp-${p.id}" aria-live="polite">${qtyLabel(p, totalGroupQ)}</span>
+            <span id="q-grp-${p.id}" aria-live="polite">${qtyLabel({ unit: currentUnit }, totalGroupQ)}</span>
             <button type="button" data-group-btn="${p.id}" data-d="1" aria-label="Zwiększ">+</button>
           </div>
         </div>
@@ -347,7 +401,7 @@ function tile(p) {
   return `
     <article class="tile">
       <div class="ph" style="background:${p.bg}">
-        <img src="images/${p.id}.png" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <img src="${src}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
         <span style="display:none">${p.emoji}</span>
       </div>
       <div class="body">
@@ -368,7 +422,6 @@ function renderProducts() {
 }
 
 $("products").addEventListener("click", e => {
-  // Obsługa kliknięcia w przycisk odmiany (pastylkę)
   const varBtn = e.target.closest("button[data-variant]");
   if (varBtn) {
     const groupId = varBtn.dataset.group;
@@ -377,7 +430,6 @@ $("products").addEventListener("click", e => {
     return;
   }
 
-  // Obsługa przycisków ilości (+ / -) dla zwykłych produktów
   const bId = e.target.closest("button[data-id]");
   if (bId) {
     const prodId = bId.dataset.id;
@@ -392,24 +444,22 @@ $("products").addEventListener("click", e => {
     return;
   }
 
-  // Obsługa przycisków ilości (+ / -) dla grupy jabłek
   const bGrp = e.target.closest("button[data-group-btn]");
   if (bGrp) {
-    const groupId = bGrp.dataset.group-btn || bGrp.getAttribute("data-group-btn");
+    const groupId = bGrp.getAttribute("data-group-btn");
     const currentVariantId = activeVariants[groupId];
-    const p = PRODUCTS.find(x => x.id === currentVariantId);
+    const activeVarObj = PRODUCTS.find(x => x.id === currentVariantId);
     const groupDef = CATEGORIES.flatMap(c => c.items).find(x => x.id === groupId);
     
-    const q = Math.max(0, (cart[currentVariantId] || 0) + step(p) * Number(bGrp.dataset.d));
+    const q = Math.max(0, (cart[currentVariantId] || 0) + step(activeVarObj) * Number(bGrp.dataset.d));
     if (q) cart[currentVariantId] = q; else delete cart[currentVariantId];
 
-    // Przelicz sumę dla całej grupy
     let totalGroupQ = 0;
     groupDef.variants.forEach(v => {
       totalGroupQ += (cart[v.id] || 0);
     });
 
-    $(`q-grp-${groupId}`).textContent = qtyLabel(groupDef, totalGroupQ);
+    $(`q-grp-${groupId}`).textContent = qtyLabel(activeVarObj, totalGroupQ);
     bGrp.parentElement.querySelector('[data-d="-1"]').disabled = totalGroupQ === 0;
     update();
   }
