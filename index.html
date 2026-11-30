@@ -3,11 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Świeża Wieża – warzywniak z dostawą</title>
-<meta name="description" content="Świeże warzywa i owoce z Łodzi. Zamów online, dostawa do 100 m gratis lub od 70 zł za darmo!">
+<title>Świeża Wieża – warzywniak z dostawą w Łodzi</title>
+<meta name="description" content="Świeża Wieża – lokalny warzywniak w Łodzi przy ul. Wróblewskiego 21F. Zamówienia 24h, realizacja od 18:00, darmowa dostawa od 50 zł lub do 100 m.">
+<meta name="keywords" content="Świeża Wieża, warzywniak Łódź, świeże warzywa Łódź, owoce z dostawą Łódź, Wróblewskiego 21F">
+<link rel="canonical" href="https://swiezawieza.pl/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "GroceryStore",
+  "name": "Świeża Wieża",
+  "url": "https://swiezawieza.pl",
+  "description": "Świeża Wieża – warzywniak z dostawą świeżych warzyw i owoców na terenie Łodzi. Zamówienia 24h, realizacja od 18:00.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "ul. Wróblewskiego 21F",
+    "addressLocality": "Łódź",
+    "addressCountry": "PL"
+  }
+}
+</script>
 <style>
 :root{
   --ink:#16301f; --muted:#5d7264; --leaf:#1f6b3f; --leaf-dark:#154d2d;
@@ -30,9 +47,10 @@ header{padding:14px 0}
 .brand i{width:32px;height:32px;border-radius:10px;background:var(--leaf);display:grid;place-items:center;font-style:normal;font-size:1rem}
 
 .hero{padding:20px 0 28px}
-.hero h1{font-size:clamp(2.1rem, 6vw, 4.6rem);font-weight:800;letter-spacing:-.03em;max-width:12ch;color:var(--leaf-dark)}
-.hero p{margin-top:12px;max-width:46ch;color:var(--muted);font-size:1rem}
-.hero .pill{display:inline-block;margin-top:16px;background:var(--lime);color:var(--leaf-dark);font-weight:700;padding:8px 14px;border-radius:99px;font-size:0.9rem}
+.hero h1{font-size:clamp(2.1rem, 6vw, 4.6rem);font-weight:800;letter-spacing:-.03em;max-width:14ch;color:var(--leaf-dark)}
+.hero p{margin-top:12px;max-width:54ch;color:var(--muted);font-size:1rem}
+.hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hero .pill{display:inline-block;background:var(--lime);color:var(--leaf-dark);font-weight:700;padding:8px 14px;border-radius:99px;font-size:0.9rem}
 
 .layout{display:grid;gap:24px;grid-template-columns:1fr;align-items:start}
 @media(min-width:960px){.layout{grid-template-columns:1fr 400px}.side{position:sticky;top:16px}}
@@ -117,13 +135,16 @@ footer{margin-top:30px;padding:20px 0;color:var(--muted);font-size:0.85rem;text-
 </head>
 <body>
 
-<div class="hotbar">🚀 Super okazja: Dostawa za 0 zł przy zamówieniach powyżej 70 zł!</div>
+<div class="hotbar">🚀 Zamówienia 24h · Realizacja od 18:00 · Darmowa dostawa od 50 zł!</div>
 <header><div class="wrap"><div class="brand"><i>🥬</i>Świeża Wieża</div></div></header>
 
 <section class="hero"><div class="wrap">
-  <h1>Świeże warzywa, prosto pod drzwi.</h1>
-  <p>Lokalny warzywniak przy ul. Wróblewskiego 21F w Łodzi. Wybierz produkty, podaj adres i wyślij zamówienie.</p>
-  <span class="pill">Dostawa od 70 zł: 0 zł</span>
+  <h1>Świeża Wieża – świeże warzywa i owoce w Łodzi.</h1>
+  <p>Świeża Wieża to lokalny warzywniak z dostawą przy ul. Wróblewskiego 21F w Łodzi. Zamówienia przyjmujemy 24h, a realizacja zaczyna się od 18:00.</p>
+  <div class="hero-badges">
+    <span class="pill">Zamówienia 24h · Realizacja od 18:00</span>
+    <span class="pill">Darmowa dostawa od 50 zł</span>
+  </div>
 </div></section>
 
 <main class="wrap layout">
@@ -148,7 +169,7 @@ footer{margin-top:30px;padding:20px 0;color:var(--muted);font-size:0.85rem;text-
       <input id="name" autocomplete="given-name" placeholder="np. Anna">
       <label for="phone">Numer telefonu</label>
       <input id="phone" type="tel" autocomplete="tel" placeholder="np. 600 100 200">
-      <p class="area">Dowozimy wyłącznie na terenie Łodzi.</p>
+      <p class="area">Dowozimy wyłącznie na terenie Łodzi. Zamówienia 24h, realizacja od 18:00.</p>
       
       <label>Rodzaj budynku</label>
       <div style="display: flex; gap: 15px; margin-bottom: 10px;">
@@ -182,7 +203,7 @@ footer{margin-top:30px;padding:20px 0;color:var(--muted);font-size:0.85rem;text-
           </div>
       </div>
 
-      <p class="hint">Podaj ulicę i numer. Koszt dostawy policzymy automatycznie.</p>
+      <p class="hint">Zamówienia przyjmujemy 24h, realizacja od 18:00. Koszt dostawy policzymy automatycznie.</p>
       <div class="deliv" id="delivInfo">Wpisz ulicę, aby poznać koszt dostawy.</div>
 
       <button class="order" id="orderBtn" type="button">Zamów teraz</button>
@@ -191,7 +212,7 @@ footer{margin-top:30px;padding:20px 0;color:var(--muted);font-size:0.85rem;text-
   </aside>
 </main>
 
-<footer><div class="wrap">© Świeża Wieża · ul. Wróblewskiego 21F, Łódź</div></footer>
+<footer><div class="wrap">Świeża Wieża – warzywniak i dostawa warzyw i owoców · Zamówienia 24h, realizacja od 18:00 · ul. Wróblewskiego 21F, Łódź</div></footer>
 
 <div class="bar"><div><small style="font-size: 0.75rem;">Do zapłaty</small><br><b id="barTotal" style="font-size: 1.1rem;">0,00 zł</b></div><a href="#cart">Idź do koszyka</a></div>
 
@@ -203,7 +224,7 @@ const CONFIG = {
   shopCoords: { lat: 51.7485, lng: 19.4502 },
   maxDistanceKm: 15,                
   freeRadiusKm: 0.1,                
-  freeDeliveryThreshold: 70.00,     
+  freeDeliveryThreshold: 50.00,     
   ratePerKm: 2.00,                  
   roundTrip: false                  
 };
@@ -517,12 +538,12 @@ function update() {
   } else {
     let reason = "";
     if (t.goods >= CONFIG.freeDeliveryThreshold) {
-      reason = "Dostawa gratis (zamówienie powyżej 70 zł).";
+      reason = "Dostawa gratis (zamówienie od 50 zł). Realizacja od 18:00.";
     } else if (distance <= CONFIG.freeRadiusKm) {
-      reason = "Dostawa gratis (do 100 m).";
+      reason = "Dostawa gratis (do 100 m). Realizacja od 18:00.";
     } else {
       const distStr = `Odległość: ${fmtDist(distance)} (${SRC[source]}). `;
-      reason = distStr + `Dostawa: ${pln(t.deliv)} (${pln(CONFIG.ratePerKm)} za rozpoczęty km).`;
+      reason = distStr + `Dostawa: ${pln(t.deliv)} (${pln(CONFIG.ratePerKm)} za rozpoczęty km). Realizacja od 18:00.`;
     }
     info.textContent = reason;
   }
@@ -656,7 +677,7 @@ $("orderBtn").addEventListener("click", async () => {
 
   const lines = t.items.map(i => `• ${i.p.name}: ${qtyLabel(i.p, i.q)} × ${pln(i.p.price)} = ${pln(i.sum)}`);
   const text = [
-    "🛒 *Nowe zamówienie – Świeża Wieża*", "",
+    "🛒 *Nowe zamówienie – Świeża Wieża* (24h, realizacja od 18:00)", "",
     "*Zakupy:*", ...lines, "",
     `Razem: ${weightText(t)}`,
     `Produkty: ${pln(t.goods)}`,
@@ -674,7 +695,7 @@ $("orderBtn").addEventListener("click", async () => {
     
     if (!res.ok) throw new Error("Błąd sieci");
 
-    alert("Zamówienie zostało złożone pomyślnie! Dziękujemy.");
+    alert("Zamówienie zostało złożone (24h)! Realizacja odbywa się od godziny 18:00. Dziękujemy.");
     location.reload();
   } catch (err) {
     msg.textContent = "Wystąpił błąd podczas wysyłania. Spróbuj ponownie.";
